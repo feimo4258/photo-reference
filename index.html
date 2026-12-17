@@ -9,7 +9,7 @@ header>*{max-width:1560px;margin-left:auto;margin-right:auto}
 h1{font-size:19px;margin-top:0;margin-bottom:4px}.sub{font-size:12px;color:#aaa;line-height:1.5}
 input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #333;background:#1c1c1c;color:#eee;margin-top:10px;margin-bottom:10px;font-size:16px;outline:none}
 input:focus{border-color:#f5c542}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips{display:flex;gap:6px;flex-wrap:wrap;overflow-x:visible;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;padding:7px 13px;border-radius:99px;border:1px solid #444;background:#222;color:#ddd;font-size:13px;cursor:pointer;white-space:nowrap}
 .chip.on{background:#f5c542;color:#111;border-color:#f5c542;font-weight:600}
@@ -110,8 +110,8 @@ body{padding-top:var(--headerH,340px)}
 
 #headerToggle{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:999;min-width:76px;min-height:36px;padding:7px 14px;border-radius:99px;
 border:1px solid #f5c542;background:rgba(20,20,20,.92);color:#f5c542;font-size:13px;cursor:pointer}
-header{padding-right:96px!important}
-header.collapsed{padding:10px 96px 10px 14px!important}
+header h1,header .sub{padding-right:88px}
+header.collapsed{padding:10px 14px!important}
 header.collapsed>*:not(h1):not(#headerToggle){display:none!important}
 header.collapsed h1{font-size:15px;margin:2px 0}
 @media print{#headerToggle{display:none!important}}
