@@ -5,12 +5,13 @@
   var URL="https://mantledb.sh/v2/"+NS+"/deleted";
   var IDRE=/^[A-Za-z0-9._-]{1,80}$/;
   function clean(a){var s={},o=[];if(Array.isArray(a))for(var i=0;i<a.length&&o.length<5000;i++){var v=a[i];if(typeof v==="string"&&IDRE.test(v)&&!s[v]){s[v]=1;o.push(v);}}return o;}
-  function readLocal(){var all=[];["photoRefDeleted","photoRefPairCache"].forEach(function(k){try{all=all.concat(JSON.parse(localStorage.getItem(k)||"[]"));}catch(e){}});return clean(all);}
+  function readLocal(){var all=[];["photoRefDeleted"].forEach(function(k){try{all=all.concat(JSON.parse(localStorage.getItem(k)||"[]"));}catch(e){}});return clean(all);}
   function writeLocal(ids){var v=JSON.stringify(ids);var changed=false;
-    ["photoRefDeleted","photoRefPairCache"].forEach(function(k){try{if(localStorage.getItem(k)!==v){localStorage.setItem(k,v);changed=true;}}catch(e){}});
+    ["photoRefDeleted"].forEach(function(k){try{if(localStorage.getItem(k)!==v){localStorage.setItem(k,v);changed=true;}}catch(e){}});
     return changed;}
   function union(a,b){return clean(a.concat(b));}
   function same(a,b){if(a.length!==b.length)return false;var s={};a.forEach(function(x){s[x]=1;});return b.every(function(x){return s[x];});}
+  try{localStorage.removeItem("photoRefPair");localStorage.removeItem("photoRefPairCache");}catch(e){}
   var remote=null,busy=false,lastLocal=readLocal();
   function applyRemote(ids){
     var merged=union(readLocal(),ids);
