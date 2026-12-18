@@ -1,7 +1,7 @@
 /* 拍照参考删除自动同步：所有打开本站的设备共用同一份删除记录，无需输入任何码。
    只同步照片编号；合并规则为并集（只增不减），与一键删除、无撤销的交互一致。 */
 (function(){
-  var NS="photo-ref-test-fdabfd0405fa", KEY="c51315ad9b28d41f754bb52c385146378ac5f1d25761d888c07e297d9337ae61";
+  var NS="photo-ref-52d65033f881d293", KEY="e6881225bfb24967177407b69ce4898cc16f31cd43eebd27fc38462e82e86a7e";
   var URL="https://mantledb.sh/v2/"+NS+"/deleted";
   var IDRE=/^[A-Za-z0-9._-]{1,80}$/;
   function clean(a){var s={},o=[];if(Array.isArray(a))for(var i=0;i<a.length&&o.length<5000;i++){var v=a[i];if(typeof v==="string"&&IDRE.test(v)&&!s[v]){s[v]=1;o.push(v);}}return o;}
