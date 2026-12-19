@@ -16,5 +16,5 @@
 <body>
 <div id="studio"><main style="padding:36px 6vw"><h1>视觉创作台</h1><p role="status">正在打开拍照参考…</p>
 <p style="margin-top:16px"><a href="/photo-reference/muse.html">打开拍照参考完整图库</a></p></main></div>
-</body>
+<div id="pr-loading" style="position:fixed;inset:0;z-index:9999;background:#f4f1ea;display:flex;align-items:center;justify-content:center;font:16px sans-serif;color:#333">正在读取最新图库…</div><script>(function(){var t=Date.now();var iv=setInterval(function(){var ok=document.body&&/已核对 Muse/.test(document.body.innerText||"");if(ok||Date.now()-t>20000){clearInterval(iv);var d=document.getElementById("pr-loading");d&&d.remove();}},300);})();</script></body>
 </html>
